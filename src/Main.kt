@@ -62,7 +62,26 @@ fun main(){
                 mistakes++
             }
         }
+
+        if (!hidden.contains('_')) {
+            wins++
+            println("\n🎉 🎉 Победа! Слово было: $word 🎉 🎉 ")
+            println("✅ ✅ Вы угадали слово с ${mistakes} ошибками! ✅ ✅ ")
+        } else {
+            losses++
+            println("\n" + hangmanStages[mistakes])
+            println("💀💀💀 Вы проиграли! Загаданное слово: $word")
+        }
+
+        println("\nОбщий счёт: Победы - $wins, Поражения - $losses")
+
+        print("\nХотите сыграть еще раз? (да/нет): ")
+        val answer = readLine()?.lowercase()
+        playAgain = answer == "да" || answer == "д" || answer == "yes" || answer == "y"
+
     }
+
+    println("\nСпасибо за игру! Итоговый счёт: Победы - $wins, Поражения - $losses")
 }
 
 val hangmanStages = arrayOf(
