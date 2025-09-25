@@ -22,6 +22,46 @@ fun main(){
 
         var mistakes = 0
         val maxMistakes = hangmanStages.size - 1
+
+        println("\n=== Добро пожаловать в Виселицу! ===")
+        println("Счёт: Победы - $wins, Поражения - $losses")
+        println("Слово загадано. Длина: ${word.length} букв.")
+
+        while(mistakes < maxMistakes && hidden.contains('_')){
+            println("\n" + hangmanStages[mistakes])
+            println("Слово: ${hidden.joinToString(" ")}")
+            println("Использованные буквы: $usedLetters")
+            print("Введите букву: ")
+
+            val input = readLine()?.lowercase()
+            if (input.isNullOrEmpty() || input.length != 1) {
+                println("❌ ❌ Введите одну букву!❌ ❌ ")
+                continue
+            }
+
+            val letter = input[0]
+            if (!letter.isLetter()) {
+                println("❌ ❌ Введите букву, а не другой символ!❌ ❌ ")
+                continue
+            }
+
+            if (usedLetters.contains(letter)) {
+                println("❌ ❌ Вы уже вводили эту букву.❌ ❌ ")
+                continue
+            }
+
+            usedLetters.add(letter)
+
+            if (word.contains(letter)) {
+                println("Есть такая буква! ✅ ✅ ✅ ")
+                for (i in word.indices) {
+                    if (word[i] == letter) hidden[i] = letter
+                }
+            } else {
+                println("❌ ❌ Такой буквы нет.❌ ❌ ")
+                mistakes++
+            }
+        }
     }
 }
 
